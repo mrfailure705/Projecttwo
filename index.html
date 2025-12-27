@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>Add Position & Portfolio</title>
+
+
+  <style>
+    :root {
+      --raw: #649bda;
+      --bg: #f5f7f8;
+      --card: #ffffff;
+      --muted: #667085;
+      /* --mutedd: #727782; */
+      --accent: #0b69ff;
+      --green: #0fa958;
+      --red: #f6461a;
+      --border: #e6ecf0;
+      --shadow: 0 6px 18px rgba(16, 24, 40, 0.08);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* body {
+      margin: 0;
+      background: var(--bg);
+      color: #071133;
+      font-family: Inter, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 20px 0 88px;
+    } */
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: #071133;
+      font-family: Inter, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+
+      /* padding-top: 76px; */
+      padding-top: 20px;
+      /* 👈 FIXED BAR KE LIYE SPACE */
+      padding-bottom: 88px;
+    }
+
+
+
+
+    /* Add Positions card (from first code) */
+    .wrap-add {
+      max-width: 450px;
+      margin: 0 auto 20px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(16, 24, 40, .08);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #071133;
+    }
+
+    .block {
+      border: 1px solid #d7e2ea;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      background: #f9fafb;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #e6ecf0;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+
+    #addMoreBtn {
+      background: #d1e7ff;
+      color: #004e9a;
+    }
+
+    #addMoreBtn:hover {
+      background: #b8dbff;
+    }
+
+    #saveBtn {
+      background: #649bda;
+      color: #fff;
+    }
+
+    #saveBtn:hover {
+      background: #0b69ff;
+    }
+
+    /* Portfolio (from second code) */
+    .wrap-portfolio {
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 14px 12px;
+    }
+
+    header.top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 4px 12px;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 12px;
+    }
+
+    .tab {
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .tab.active {
+      color: #0b1226;
+    }
+
+    hr {
+      background-color: #0b69ff5a;
+      display: block;
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+      margin-left: auto;
+      margin-right: auto;
+      border-style: none;
+      height: 2px;
+    }
+
+    .raw {
+      color: var(--raw);
+      font-weight: 700;
+    }
+
+    .week-badge {
+      background-color: var(--raw);
+      color: #fff;
+      font-size: 8px;
+      padding: 2px 3px;
+      border-radius: 50px;
+      margin: 0 4px;
+      font-weight: 600;
+    }
+
+    .sym sup {
+      font-size: 10px;
+      vertical-align: super;
+    }
+
+    .sym {
+      color: rgb(104, 99, 99);
+      /* soft black / dark gray */
+    }
+
+
+    .pnl-card {
+      background: var(--card);
+      border-radius: 7px;
+      padding: 12px;
+      margin: 6px 0 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin: 6px 5% 12px;
+    }
+
+    .pnl-label {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .pnl-value {
+      text-align: center;
+      font-size: 18px;
+      /* ✔ position ke close */
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .list {
+      margin-top: 8px;
+    }
+
+    .pos {
+      background: var(--card);
+      padding: 14px;
+      border-radius: 10px;
+      border-bottom: 1px solid #e6ecf0;
+      /* box-shadow: var(--shadow); */
+      margin-bottom: 12px;
+    }
+
+    .pos-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .pos-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sym {
+      font-weight: 700;
+      font-size: 12.1px;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .qty-row {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tag {
+      padding: 6px 8px;
+      border-radius: 8px;
+      color: #ff8a00;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .pl {
+      font-weight: 500;
+      transition: color .4s ease;
+    }
+
+    .ltp {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 12px;
+      width: calc(100% - 40px);
+      max-width: 420px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px 10px;
+      /* border: 1px solid var(--border); */
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      /* box-shadow: 0 10px 30px rgba(16, 24, 40, 0.08); */
+    }
+
+    .nav-item {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+    }
+
+    .green {
+      color: var(--green);
+    }
+
+    .red {
+      color: var(--red);
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin: 8px 0;
+      border-bottom: 1px solid #e6ecf0;
+    }
+
+    .search,
+    .icons {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      min-width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 0 10px;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn img {
+      width: 17px;
+      height: 17px;
+      filter: brightness(0) saturate(100%) invert(69%) sepia(6%) saturate(2437%) hue-rotate(186deg) brightness(96%) contrast(90%);
+    }
+
+    .icon-btn:hover {
+      background: #f4f7ff;
+    }
+
+    .accent-btn {
+      background-color: transparent;
+      color: #649bda;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      border: none;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    .fixed-top-maroon {
+      position: fixed;
+      top: 22%;
+      left: 0;
+      width: 100%;
+      height: 74%;
+      /* background: maroon; */
+      /* background: var(--bg); */
+      background-color: #fff;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      z-index: -1;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- LICENSE GATE (ADD ONLY) -->
+  <div id="licenseGate" style="
+    position:fixed;
+    inset:0;
+    background:#f5f7f8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    font-family:Inter,system-ui,sans-serif;
+  ">
+    <div style="
+      background:#fff;
+      padding:24px;
+      border-radius:12px;
+      width:90%;
+      max-width:360px;
+      box-shadow:0 10px 30px rgba(0,0,0,.1);
+      text-align:center;
+    ">
+      <h3 style="margin-bottom:8px;">Activate License</h3>
+      <p style="font-size:13px;color:#667085;margin-bottom:16px;">
+        Enter your license key to continue
+      </p>
+
+      <input id="licenseInput" placeholder="XXXX-XXXX-XXXX"
+        style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-bottom:12px;">
+
+      <button onclick="activateLicense()" style="
+        width:100%;
+        padding:12px;
+        background:#0b69ff;
+        color:#fff;
+        border:none;
+        border-radius:8px;
+        font-size:15px;
+        cursor:pointer;
+      ">Activate</button>
+
+      <!-- ✅ ADD: DEVICE CODE (SCREENSHOT KE LIYE) -->
+      <div style="margin-top:14px;font-size:12px;color:#667085">
+        <!-- Device Code (send screenshot):<br> -->
+        <strong id="deviceCode" style="word-break:break-all;color:#0b69ff"></strong>
+      </div>
+
+    </div>
+  </div>
+
+
+
+  <!-- Add Positions Section (first UI) -->
+  <div class="wrap-add" id="addSection">
+    <h2>Add Multiple Positions</h2>
+
+    <div id="container"></div>
+
+    <button id="addMoreBtn">➕ Add More Position</button>
+    <button id="saveBtn">Save All &amp; Go to Portfolio</button>
+  </div>
+
+  <!-- FIXED TOP MAROON BAR -->
+  <div class="fixed-top-maroon">
+    Fixed Maroon Section
+  </div>
+
+
+  <!-- Portfolio Section (second UI) -->
+  <div class="wrap-portfolio" id="portfolioSection" style="display:none;">
+    <header class="top">
+      <div class="title">Portfolio</div>
+      <div>
+        <svg class="feather feather-chevron-down" fill="none" height="24" stroke="currentColor" stroke-linecap="round"
+          stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <div class="tab">Holdings</div>
+      <div class="tab active">
+        Positions
+        <span
+          style="background:#0b69ff5a;color:white;font-weight:700;padding:4px 9px;border-radius:50px;margin-left:8px;font-size:12px;">0</span>
+        <hr>
+      </div>
+    </div>
+
+    <div class="pnl-card">
+      <div class="pnl-label">Total P&amp;L</div>
+      <div id="totalPnl" class="pnl-value green">+₹0.00</div>
+    </div>
+
+    <div class="controls">
+      <div class="search">
+        <div class="icon-btn">
+          <img src="https://cdn3.iconfinder.com/data/icons/feather-5/24/search-512.png" alt="">
+        </div>
+        <div class="icon-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="25" height="22" fill="none" stroke="#649bda" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" class="feather feather-sliders">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+        </div>
+      </div>
+      <div style="flex:1"></div>
+      <div class="icons">
+        <div class="icon-btn accent-btn">
+          <img src="https://usafiesta.com/wp-content/uploads/2025/11/Blog-512_512-removebg-preview.png" alt=""
+            style="width: 17px; height: 17px; filter: none !important; background-color: transparent !important;">
+          Analyze
+        </div>
+        <div class="icon-btn accent-btn">
+          <img src="https://kite-beta.zerodha.com/static//images/console.svg" alt=""
+            style="width: 17px; height: 17px; filter: none !important; background-color: transparent !important;">
+          Analytics
+        </div>
+      </div>
+    </div>
+
+    <div class="list" id="positionsList"></div>
+  </div>
+
+  <!-- Bottom nav (unchanged) -->
+  <nav class="bottom-nav">
+    <div class="nav-item">
+      <div>
+        <img src="https://usafiesta.com/wp-content/uploads/2025/12/20251216_185745-scaled.jpg" alt=""
+          style="width: 50px; height: 20px; display: block; object-fit: contain;">
+      </div>
+      <div>Watchlist</div>
+    </div>
+    <div class="nav-item">
+      <div>
+        <img src="https://usafiesta.com/wp-content/uploads/2025/12/20251216_185822-scaled.jpg" alt=""
+          style="width: 50px; height: 20px; display: block; object-fit: contain;">
+      </div>
+      <div>Orders</div>
+    </div>
+    <div class="nav-item">
+      <div>
+        <img src="https://usafiesta.com/wp-content/uploads/2025/12/20251216_185417-scaled.jpg" alt=""
+          style="width: 50px; height: 20px; display: block; object-fit: contain;">
+      </div>
+      <div>Portfolio</div>
+    </div>
+    <div class="nav-item">
+      <div>
+        <img src="https://usafiesta.com/wp-content/uploads/2025/12/20251216_191402-scaled.png" alt=""
+          style="width: 50px; height: 20px; display: block; object-fit: contain;">
+      </div>
+      <div>Bids</div>
+    </div>
+    <div class="nav-item">
+      <div>
+        <img src="https://usafiesta.com/wp-content/uploads/2025/12/20251216_190320-scaled.jpg" alt=""
+          style="width: 50px; height: 20px; display: block; object-fit: contain;">
+      </div>
+      <div>OJW645</div>
+    </div>
+  </nav>
+
+  <script>
+    /* ===== LICENSE SYSTEM (ADD ONLY) ===== */
+
+    const SECRET = "OJW_PRIVATE_KEY_2025"; // isko kabhi public mat bataana
+
+    function getDeviceId() {
+      let id = localStorage.getItem("device_id");
+      if (!id) {
+        id = btoa(
+          navigator.userAgent +
+          screen.width +
+          screen.height +
+          Intl.DateTimeFormat().resolvedOptions().timeZone
+        );
+        localStorage.setItem("device_id", id);
+      }
+      return id;
+    }
+
+    function simpleHash(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) {
+        h = (h << 5) - h + str.charCodeAt(i);
+        h |= 0;
+      }
+      return Math.abs(h).toString(16).toUpperCase();
+    }
+
+    function generateLicense() {
+      return simpleHash(getDeviceId() + SECRET).slice(0, 12);
+    }
+
+    function activateLicense() {
+      const input = document.getElementById("licenseInput").value.trim().toUpperCase();
+      const valid = generateLicense();
+
+      if (input === valid) {
+        localStorage.setItem("license_ok", "YES");
+        document.getElementById("licenseGate").style.display = "none";
+      } else {
+        alert("Invalid License Key");
+      }
+    }
+
+    (function checkLicense() {
+      if (localStorage.getItem("license_ok") === "YES") {
+        document.addEventListener("DOMContentLoaded", () => {
+          document.getElementById("licenseGate").style.display = "none";
+        });
+      }
+    })();
+
+    // ✅ ADD: SHOW DEVICE CODE ON SCREEN
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("deviceCode").innerText = getDeviceId();
+    });
+  </script>
+
+
+  <script>
+    // ---------- Add Positions (first code logic) ----------
+    const container = document.getElementById('container');
+    const addMoreBtn = document.getElementById('addMoreBtn');
+    const saveBtn = document.getElementById('saveBtn');
+
+    function createBlock() {
+      const div = document.createElement('div');
+      div.className = 'block';
+      div.innerHTML = `
+    <input type="text" class="symbol" placeholder="Symbol (e.g., BANKNIFTY 58500 CE)">
+
+    <select class="indexType">
+      <option value="BANKNIFTY">BANKNIFTY</option>
+      <option value="NIFTY">NIFTY</option>
+    </select>
+
+    <div style="display:flex;gap:8px;align-items:center">
+  <button type="button" class="qtyMinus" style="width:42px">−</button>
+  <input type="number" class="qty" placeholder="Quantity" readonly>
+  <button type="button" class="qtyPlus" style="width:42px">+</button>
+</div>
+
+
+    <input type="number" step="0.01" class="avg" placeholder="Average Price">
+    <input type="number" step="0.01" class="ltp" placeholder="LTP">
+
+    <select class="type">
+      <option value="MIS">MIS</option>
+      <option value="NRML">NRML</option>
+      <option value="CNC">CNC</option>
+    </select>
+  `;
+      container.appendChild(div);
+
+      setupQtyLogic(div); // 👈 YE LINE ZAROORI HAI
+    }
+
+
+    // Start with one block
+    createBlock();
+
+    // Add more blocks
+    addMoreBtn.addEventListener('click', () => {
+      createBlock();
+    });
+
+    // ---------- Portfolio (second code logic) ----------
+    let positions = JSON.parse(localStorage.getItem('positions')) || [];
+    const list = document.getElementById('positionsList');
+    const totalEl = document.getElementById('totalPnl');
+    const tabCounter = document.querySelector('.tab.active span');
+
+    function formatRupee(num) {
+      const sign = num > 0 ? '+' : (num < 0 ? '-' : '');
+      const abs = Math.abs(num).toFixed(2);
+      let [intPart, dec] = abs.split('.');
+      if (intPart.length > 3) {
+        const last3 = intPart.slice(-3);
+        const rest = intPart.slice(0, -3);
+        intPart = rest.replace(/\B(?=(?:\d{2})+(?!\d))/g, ',') + ',' + last3;
+      }
+      return `${sign}₹${intPart}.${dec}`;
+    }
+
+    function render() {
+      list.innerHTML = '';
+      let total = 0;
+
+      positions.forEach((p, i) => {
+        const pnl = (p.ltp - p.avg) * p.qty;
+        total += pnl;
+
+        let symbolHTML = p.symbol
+          .replace(/(\d+)(st|nd|rd|th)/g, '$1<sup>$2</sup>')
+          .replace(/\bw\b/g, '<span class="week-badge">W</span>')
+          .replace(/\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/g,
+            '<span class="month-badge">$1</span>');
+
+        const pos = document.createElement('div');
+        pos.className = 'pos';
+        pos.innerHTML = `
+          <div class="pos-top">
+            <div class="pos-left">
+              <div class="qty-row">
+                Qty. <strong class="raw">${p.qty}</strong> &nbsp;
+                Avg. <strong>${p.avg.toFixed(2)}</strong>
+              </div>
+              <div class="sym">${symbolHTML}</div>
+              <div class="meta">NFO</div>
+            </div>
+
+            <div style="text-align:right">
+              <div class="tag">${p.type}</div>
+              <div class="pl ${pnl >= 0 ? 'green' : 'red'}">${formatRupee(pnl)}</div>
+
+              <div style="display:flex;align-items:center;gap:10px;margin-top:8px;justify-content:flex-end">
+                <div class="qty-row">
+                 LTP <strong id="ltp-${i}">${p.ltp.toFixed(2)}</strong></div>
+              </div>
+            </div>
+          </div>
+        `;
+        list.appendChild(pos);
+      });
+
+      totalEl.textContent = formatRupee(total);
+      totalEl.className = 'pnl-value ' + (total >= 0 ? 'green' : 'red');
+      tabCounter.textContent = positions.length;
+    }
+
+    // Render initially (in case localStorage already has data)
+    render();
+
+    // Save all positions and update portfolio
+    saveBtn.addEventListener('click', () => {
+      const blocks = document.querySelectorAll('.block');
+      const allPositions = [];
+
+      blocks.forEach(block => {
+        const symbol = block.querySelector('.symbol').value.trim();
+        const qty = parseFloat(block.querySelector('.qty').value);
+        const avg = parseFloat(block.querySelector('.avg').value);
+        const ltp = parseFloat(block.querySelector('.ltp').value);
+        const type = block.querySelector('.type').value;
+
+        if (symbol && qty && avg && ltp) {
+          allPositions.push({ symbol, qty, avg, ltp, type });
+        }
+      });
+
+      if (allPositions.length === 0) {
+        alert("Please fill at least one complete position!");
+        return;
+      }
+
+      positions = allPositions;
+      localStorage.setItem('positions', JSON.stringify(allPositions));  // [web:36]
+      render();
+
+      // YAHAN SE: input section hide, portfolio show + scroll
+      document.getElementById('addSection').style.display = 'none';
+      document.getElementById('portfolioSection').style.display = 'block';
+      document.getElementById('portfolioSection').scrollIntoView({ behavior: 'smooth' }); // [web:35]
+    });
+
+    // LTP Auto Update (demo price movement)
+    setInterval(() => {
+      positions.forEach(p => {
+        const pct = (Math.random() - 0.5) * 0.01;
+        p.ltp = Math.max(0.01, p.ltp + p.ltp * pct);
+      });
+      render();
+      localStorage.setItem('positions', JSON.stringify(positions)); // update stored values
+    }, 1500);
+
+
+    function getLotSize(index) {
+      return index === "NIFTY" ? 75 : 35;
+    }
+
+    function getLotSize(index) {
+      return index === "NIFTY" ? 75 : 35;
+    }
+
+    function setupQtyLogic(block) {
+      const qtyInput = block.querySelector('.qty');
+      const plusBtn = block.querySelector('.qtyPlus');
+      const minusBtn = block.querySelector('.qtyMinus');
+      const indexSelect = block.querySelector('.indexType');
+
+      // default qty
+      qtyInput.value = getLotSize(indexSelect.value);
+
+      // ➕ plus button
+      plusBtn.addEventListener('click', () => {
+        const lot = getLotSize(indexSelect.value);
+        qtyInput.value = Number(qtyInput.value || 0) + lot;
+      });
+
+      // ➖ minus button (minimum lock)
+      minusBtn.addEventListener('click', () => {
+        const lot = getLotSize(indexSelect.value);
+        const next = Number(qtyInput.value || 0) - lot;
+        qtyInput.value = Math.max(lot, next);
+      });
+
+      // index change hone par qty auto adjust
+      indexSelect.addEventListener('change', () => {
+        const lot = getLotSize(indexSelect.value);
+        const current = Number(qtyInput.value || 0);
+        qtyInput.value = Math.max(lot, Math.round(current / lot) * lot);
+      });
+    }
+
+
+  </script>
+
+</body>
+
+</html>
+
+<!-- console
+simpleHash(getDeviceId() + "OJW_PRIVATE_KEY_2025").slice(0,12) -->
