@@ -127,7 +127,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 4px 12px;
+      padding: 26px 4px 12px;
     }
 
     .title {
@@ -358,7 +358,9 @@
 
     .fixed-top-maroon {
       position: fixed;
-      top: 22%;
+      /* top: 22%; */
+      /* top: 22%; */
+      top: 25%;
       left: 0;
       width: 100%;
       height: 74%;
@@ -373,6 +375,74 @@
       z-index: -1;
       border-top-left-radius: 20px;
       border-top-right-radius: 20px;
+    }
+
+    .market-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      /* background: #f2f3f5; */
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 14px;
+      /* border-bottom: 1px solid #e6ecf0; */
+      z-index: 999;
+    }
+
+    .market-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .name {
+      font-size: 12px;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .price {
+      font-size: 16px;
+      font-weight: 700;
+      transition: color 0.4s ease;
+    }
+
+    .change {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .up {
+      color: #0fa958;
+    }
+
+    .down {
+      color: #f6461a;
+    }
+    .itemsss{
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+
+    }
+
+    /* .flash {
+  animation: flashBg 0.4s ease;
+} */
+
+    @keyframes flashBg {
+      0% {
+        background: rgba(0, 0, 0, 0.06);
+      }
+
+      100% {
+        background: transparent;
+      }
     }
   </style>
 </head>
@@ -448,13 +518,31 @@
   <div class="wrap-portfolio" id="portfolioSection" style="display:none;">
     <header class="top">
       <div class="title">Portfolio</div>
-      <div>
+      <!-- <div>
         <svg class="feather feather-chevron-down" fill="none" height="24" stroke="currentColor" stroke-linecap="round"
           stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
           <polyline points="6 9 12 15 18 9" />
         </svg>
-      </div>
+      </div> -->
     </header>
+    <div class="market-bar">
+      <div class="market-item">
+        <div class="name">NIFTY 50</div>
+        <div class="itemsss">
+        <div class="price" id="niftyPrice">25,939.70</div>
+        <div class="change" id="niftyChange">-2.40 (-0.00%)</div>
+      </div>
+      </div>
+
+      <div class="market-item">
+        <div class="name">NIFTY BANK</div>
+        <div class="itemsss">
+        <div class="price" id="bankPrice">59,190.65</div>
+        <div class="change" id="bankChange">+258.30 (+0.44%)</div>
+      </div>
+      </div>
+    </div>
+
 
     <div class="tabs">
       <div class="tab">Holdings</div>
@@ -804,6 +892,38 @@
 
 
   </script>
+  <script>
+    let niftyBase = 25939.70;
+    let bankBase = 59190.65;
+
+    function updateIndex(idPrice, idChange, base, volatility) {
+      const move = (Math.random() - 0.5) * volatility;
+      const newPrice = base + move;
+      const diff = newPrice - base;
+      const pct = (diff / base) * 100;
+
+      const priceEl = document.getElementById(idPrice);
+      const changeEl = document.getElementById(idChange);
+
+      priceEl.textContent = newPrice.toFixed(2);
+      changeEl.textContent =
+        `${diff >= 0 ? "+" : ""}${diff.toFixed(2)} (${pct.toFixed(2)}%)`;
+
+      priceEl.className = "price " + (diff >= 0 ? "up" : "down");
+      changeEl.className = "change " + (diff >= 0 ? "up" : "down");
+
+      priceEl.classList.add("flash");
+      setTimeout(() => priceEl.classList.remove("flash"), 300);
+
+      return newPrice;
+    }
+
+    setInterval(() => {
+      niftyBase = updateIndex("niftyPrice", "niftyChange", niftyBase, 20);
+      bankBase = updateIndex("bankPrice", "bankChange", bankBase, 80);
+    }, 1500);
+  </script>
+
 
 </body>
 
